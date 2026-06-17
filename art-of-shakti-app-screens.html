@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Art of Shakti — Mobile App Screens</title>
+<style>
+:root{
+  --maroon:#6B1F2A; --maroon-deep:#4A1119; --maroon-soft:#8A3140;
+  --gold:#C9962E; --gold-soft:#E0B863; --gold-pale:#F3E4C4;
+  --cream:#F7F1E6; --cream-2:#EFE6D5; --paper:#FBF7EF;
+  --ink:#2C2420; --ink-soft:#6B5F55; --ink-faint:#9A8E82;
+  --green:#3E7C54; --line:#EADFCC; --white:#fff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  background:
+    radial-gradient(circle at 15% 0%, rgba(201,150,46,.10), transparent 40%),
+    radial-gradient(circle at 90% 10%, rgba(107,31,42,.08), transparent 45%),
+    #20100f;
+  color:var(--ink); -webkit-font-smoothing:antialiased; min-height:100vh;
+}
+.serif{font-family:Georgia,"Times New Roman",serif}
+
+/* ---- Page intro ---- */
+.intro{max-width:1180px;margin:0 auto;padding:48px 26px 10px;color:var(--cream);text-align:center}
+.intro .om{font-size:40px;color:var(--gold-soft);font-family:serif}
+.intro h1{font-family:Georgia,serif;font-size:34px;color:#fff;margin-top:6px;font-weight:600}
+.intro .tag{text-transform:uppercase;letter-spacing:.28em;font-size:11px;color:var(--gold-soft);margin-top:14px}
+.intro p{max-width:660px;margin:16px auto 0;color:rgba(255,255,255,.78);font-size:15px;line-height:1.7}
+.intro .ded{margin-top:18px;display:inline-block;background:rgba(201,150,46,.14);border:1px solid rgba(224,184,99,.35);color:var(--gold-soft);font-size:12.5px;padding:8px 18px;border-radius:30px;font-style:italic;font-family:Georgia,serif}
+.legend{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:26px auto 0;max-width:760px}
+.legend .lg{font-size:11.5px;color:rgba(255,255,255,.7);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);padding:5px 12px;border-radius:20px}
+.legend .lg b{color:var(--gold-soft);font-weight:600}
+
+/* ---- Gallery ---- */
+.section-label{max-width:1180px;margin:46px auto 0;padding:0 26px;display:flex;align-items:center;gap:14px}
+.section-label .n{width:30px;height:30px;border-radius:50%;background:linear-gradient(160deg,var(--gold),var(--gold-soft));color:var(--maroon-deep);display:flex;align-items:center;justify-content:center;font-family:Georgia,serif;font-weight:700;font-size:14px;flex-shrink:0}
+.section-label h2{color:#fff;font-family:Georgia,serif;font-size:21px;font-weight:600}
+.section-label .ln{flex:1;height:1px;background:linear-gradient(90deg,rgba(224,184,99,.5),transparent)}
+
+.gallery{max-width:1180px;margin:0 auto;padding:22px 26px;display:flex;flex-wrap:wrap;gap:30px 26px;justify-content:center}
+
+/* ---- Phone frame ---- */
+.unit{width:286px;display:flex;flex-direction:column;align-items:center}
+.cap{color:var(--gold-soft);font-size:12.5px;margin-bottom:11px;text-align:center;font-family:Georgia,serif;letter-spacing:.02em}
+.cap b{display:block;color:#fff;font-size:14px;font-weight:600}
+.phone{
+  width:286px;height:602px;background:#0c0708;border-radius:42px;padding:9px;
+  box-shadow:0 20px 50px rgba(0,0,0,.5), inset 0 0 0 2px rgba(224,184,99,.18);
+  position:relative;flex-shrink:0;
+}
+.phone::before{content:"";position:absolute;top:20px;left:50%;transform:translateX(-50%);width:96px;height:24px;background:#0c0708;border-radius:14px;z-index:20}
+.screen{width:100%;height:100%;background:var(--cream);border-radius:34px;overflow:hidden;position:relative;display:flex;flex-direction:column}
+/* status bar */
+.sb{height:40px;flex-shrink:0;display:flex;align-items:flex-end;justify-content:space-between;padding:0 20px 6px;font-size:12px;font-weight:600;position:relative;z-index:5}
+.sb .r{display:flex;gap:5px;align-items:center}
+.sb.dark{color:#fff}.sb.lite{color:var(--ink)}
+.sb svg{display:block}
+
+/* scroll body */
+.body{flex:1;overflow:hidden;position:relative}
+.scrim{position:absolute;inset:0;overflow:hidden}
+
+/* bottom tab bar */
+.tabs{height:62px;flex-shrink:0;background:#fff;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-around;padding-bottom:6px}
+.tabs .tb{display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--ink-faint);font-size:9.5px;font-weight:600}
+.tabs .tb.on{color:var(--maroon)}
+.tabs .tb svg{width:22px;height:22px}
+
+/* generic ui bits */
+.pad{padding:16px 18px}
+.h-serif{font-family:Georgia,serif;color:var(--maroon-deep)}
+.btn{display:block;width:100%;text-align:center;background:var(--maroon);color:#fff;padding:13px;border-radius:14px;font-size:13.5px;font-weight:600;border:none}
+.btn.gold{background:linear-gradient(120deg,var(--gold),var(--gold-soft));color:var(--maroon-deep)}
+.btn.ghost{background:transparent;border:1.5px solid var(--maroon);color:var(--maroon)}
+.btn.sm{padding:10px;font-size:12.5px;border-radius:11px}
+.chiprow{display:flex;gap:7px;overflow:hidden}
+.chip{background:#fff;border:1px solid var(--line);color:var(--ink-soft);font-size:11px;padding:6px 13px;border-radius:20px;white-space:nowrap;font-weight:500}
+.chip.on{background:var(--maroon);color:#fff;border-color:var(--maroon)}
+.muted{color:var(--ink-soft)}
+.faint{color:var(--ink-faint)}
+.divider{height:1px;background:var(--line);margin:14px 0}
+
+/* cards */
+.vcard{border-radius:16px;overflow:hidden;background:#fff;border:1px solid var(--line);box-shadow:0 4px 14px rgba(74,17,25,.06)}
+.vthumb{height:96px;position:relative;display:flex;align-items:flex-end;padding:9px;color:#fff}
+.vthumb .play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.92);display:flex;align-items:center;justify-content:center}
+.vthumb .dur{position:absolute;top:8px;right:8px;background:rgba(0,0,0,.6);color:#fff;font-size:10px;padding:2px 7px;border-radius:10px}
+.lock{position:absolute;top:8px;left:8px;background:rgba(74,17,25,.85);color:var(--gold-soft);font-size:10px;padding:3px 8px;border-radius:10px;display:flex;align-items:center;gap:3px}
+
+.listitem{display:flex;gap:12px;align-items:center;padding:11px;background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:10px}
+.thumbmini{width:54px;height:54px;border-radius:12px;flex-shrink:0;display:flex;align-items:center;justify-content:center;color:#fff;font-family:serif}
+
+.pillbig{display:inline-flex;align-items:center;gap:5px;background:var(--gold-pale);color:#8a6314;font-size:11px;font-weight:700;padding:4px 11px;border-radius:20px}
+
+.hgrad{background:linear-gradient(155deg,var(--maroon),var(--maroon-deep))}
+.om-water{position:absolute;font-family:serif;color:rgba(255,255,255,.07);font-size:130px;line-height:1;right:-10px;bottom:-30px;pointer-events:none}
+
+.in{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 13px;font-size:12.5px;color:var(--ink-faint);display:flex;align-items:center;gap:8px}
+
+/* scrollable inner with custom scrollbar hidden */
+.scroll{height:100%;overflow-y:auto;-ms-overflow-style:none;scrollbar-width:none}
+.scroll::-webkit-scrollbar{display:none}
+
+.footer{max-width:1180px;margin:30px auto 0;padding:30px 26px 60px;color:rgba(255,255,255,.55);text-align:center;font-size:12.5px}
+.footer .om{color:var(--gold-soft);font-family:serif;font-size:22px}
+@media(max-width:640px){.intro h1{font-size:26px}}
+</style>
+</head>
+<body>
+
+<div class="intro">
+  <div class="om">ॐ</div>
+  <h1 class="serif">Art of Shakti</h1>
+  <div class="tag">Mobile App · Visual Prototype</div>
+  <p>A complete set of proposed app screens for iPhone &amp; Android — designed in the spirit and palette of Art of Shakti. These are visual mockups to share, feel, and refine together before any code is written.</p>
+  <div class="ded">“Offered in devotion to Shakti — not for profit, but as seva.”</div>
+  <div class="legend">
+    <span class="lg"><b>Flow A</b> · Onboarding &amp; Sign-in</span>
+    <span class="lg"><b>Flow B</b> · Practice Library</span>
+    <span class="lg"><b>Flow C</b> · Live Class Booking</span>
+    <span class="lg"><b>Flow D</b> · Membership &amp; Account</span>
+    <span class="lg"><b>Flow E</b> · Teachings &amp; Community</span>
+  </div>
+</div>
+
+<!-- ============================================================= FLOW A ============ -->
+<div class="section-label"><div class="n">A</div><h2>Onboarding &amp; Sign In</h2><div class="ln"></div></div>
+<div class="gallery">
+
+  <!-- 1. SPLASH -->
+  <div class="unit">
+    <div class="cap"><b>1 · Splash</b>The first breath</div>
+    <div class="phone"><div class="screen hgrad" style="position:relative">
+      <div class="om-water" style="font-size:240px;right:50%;bottom:50%;transform:translate(50%,50%);opacity:.5">ॐ</div>
+      <div class="sb dark"><span>9:41</span><span class="r">📶 􀙇 100%</span></div>
+      <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;position:relative;z-index:2">
+        <div style="width:78px;height:78px;border-radius:50%;background:rgba(255,255,255,.1);border:1.5px solid var(--gold-soft);display:flex;align-items:center;justify-content:center;font-size:40px;color:var(--gold-soft);font-family:serif">ॐ</div>
+        <div class="serif" style="font-size:27px;margin-top:20px">Art of Shakti</div>
+        <div style="font-size:12px;color:var(--gold-soft);letter-spacing:.18em;margin-top:8px;text-transform:uppercase">Rooted in Practice</div>
+      </div>
+      <div style="text-align:center;color:rgba(255,255,255,.45);font-size:11px;padding-bottom:26px;position:relative;z-index:2">Guided by Shakti, the Divine Mother</div>
+    </div></div>
+  </div>
+
+  <!-- 2. ONBOARDING -->
+  <div class="unit">
+    <div class="cap"><b>2 · Welcome</b>Who this is for</div>
+    <div class="phone"><div class="screen">
+      <div class="sb dark hgrad" style="height:auto;padding-top:14px"><span>9:41</span><span class="r">📶 100%</span></div>
+      <div class="body hgrad" style="position:relative">
+        <div class="om-water">ॐ</div>
+        <div style="height:100%;display:flex;flex-direction:column;color:#fff;padding:26px 22px;position:relative;z-index:2">
+          <div style="flex:1;display:flex;flex-direction:column;justify-content:center">
+            <div style="font-size:46px">🪷</div>
+            <div class="serif" style="font-size:25px;margin-top:16px;line-height:1.3">Reconnect with<br>your innate power</div>
+            <p style="color:rgba(255,255,255,.8);font-size:13.5px;margin-top:12px;line-height:1.7">Authentic Kundalini &amp; Kriya Yoga from the Himalayan lineage — for healers, seekers, and sincere practitioners.</p>
+          </div>
+          <div style="display:flex;gap:6px;justify-content:center;margin-bottom:18px"><i style="width:22px;height:6px;border-radius:6px;background:var(--gold-soft)"></i><i style="width:6px;height:6px;border-radius:6px;background:rgba(255,255,255,.3)"></i><i style="width:6px;height:6px;border-radius:6px;background:rgba(255,255,255,.3)"></i></div>
+          <button class="btn gold">Begin</button>
+          <div style="text-align:center;color:rgba(255,255,255,.7);font-size:12px;margin-top:14px">I already have an account</div>
+        </div>
+      </div>
+    </div></div>
+  </div>
+
+  <!-- 3. SIGN IN -->
+  <div class="unit">
+    <div class="cap"><b>3 · Sign In</b>Same account as web</div>
+    <div class="phone"><div class="screen">
+      <div class="sb lite"><span>9:41</span><span class="r">📶 100%</span></div>
+      <div class="body"><div class="scroll pad">
+        <div style="text-align:center;margin:8px 0 4px"><div style="font-size:34px;color:var(--gold);font-family:serif">ॐ</div></div>
+        <h2 class="h-serif" style="font-size:22px;text-align:center;margin-top:6px">Welcome back</h2>
+        <p class="muted" style="text-align:center;font-size:12.5px;margin-top:4px">Continue your sadhana</p>
+        <div style="margin-top:22px;display:flex;flex-direction:column;gap:11px">
+          <div class="in">✉️ &nbsp;your@email.com</div>
+          <div class="in">🔒 &nbsp;••••••••</div>
+        </div>
+        <div style="text-align:right;font-size:11.5px;color:var(--maroon);margin-top:8px">Forgot password?</div>
+        <button class="btn" style="margin-top:16px">Sign In</button>
+        <div style="display:flex;align-items:center;gap:10px;margin:18px 0"><div style="flex:1;height:1px;background:var(--line)"></div><span class="faint" style="font-size:11px">or</span><div style="flex:1;height:1px;background:var(--line)"></div></div>
+        <button class="btn ghost sm" style="margin-bottom:9px"> Continue with Apple</button>
+        <button class="btn ghost sm">G &nbsp;Continue with Google</button>
+        <p style="text-align:center;font-size:11.5px;margin-top:18px" class="muted">New here? <b style="color:var(--maroon)">Create an account</b></p>
+      </div></div>
+    </div></div>
+  </div>
+</div>
+
+<!-- ============================================================= FLOW B ============ -->
+<div class="section-label"><div class="n">B</div><h2>Home &amp; Practice Library</h2><div class="ln"></div></div>
+<div class="gallery">
+
+  <!-- 4. HOME -->
+  <div class="unit">
+    <div class="cap"><b>4 · Home</b>The daily doorway</div>
+    <div class="phone"><div class="screen">
+      <div class="sb dark hgrad" style="padding-top:14px"><span>9:41</span><span class="r">📶 100%</span></div>
+      <div class="body"><div class="scroll">
+        <div class="hgrad" style="padding:6px 18px 22px;color:#fff;position:relative">
+          <div class="om-water" style="font-size:90px;bottom:-20px">ॐ</div>
+          <div style="display:flex;justify-content:space-between;align-items:center;position:relative;z-index:2">
+            <div><div style="font-size:12px;color:var(--gold-soft)">Namaste, Nicole 🙏</div><div class="serif" style="font-size:19px;margin-top:2px">Today's Practice</div></div>
+            <div style="width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center">🔔</div>
+          </div>
+          <div style="margin-top:14px;background:rgba(255,255,255,.12);border:1px solid rgba(224,184,99,.3);border-radius:16px;padding:13px;position:relative;z-index:2">
+            <div class="pillbig" style="background:rgba(224,184,99,.2);color:var(--gold-soft)">⭐ Recommended</div>
+            <div class="serif" style="font-size:15px;margin-top:8px">Nadi Shuddhi Kriya</div>
+            <div style="font-size:11.5px;color:rgba(255,255,255,.75);margin-top:2px">Essential for Kundalini awakening · 27 min</div>
+            <button class="btn gold sm" style="margin-top:11px;width:auto;padding:8px 18px;display:inline-block">▶ Begin now</button>
+          </div>
+        </div>
+        <div class="pad">
+          <div style="display:flex;justify-content:space-between;align-items:center"><h3 class="h-serif" style="font-size:15px">Continue practice</h3><span style="font-size:11px;color:var(--maroon)">See all</span></div>
+          <div class="vcard" style="margin-top:11px">
+            <div class="vthumb" style="background:linear-gradient(135deg,#7b2733,#b5562b)"><span class="dur">39:27</span><div class="play">▶</div><b style="font-size:12px;position:relative;z-index:2" class="serif">Anahata Heart Meditation</b></div>
+            <div style="height:4px;background:var(--line)"><i style="display:block;height:100%;width:40%;background:var(--gold)"></i></div>
+          </div>
+          <div style="display:flex;gap:11px;margin-top:14px">
+            <div style="flex:1;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center"><div style="font-size:22px">📅</div><div style="font-size:11px;font-weight:600;margin-top:5px">Live class<br>tonight</div></div>
+            <div style="flex:1;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center"><div style="font-size:22px">🔥</div><div style="font-size:11px;font-weight:600;margin-top:5px">7-day<br>streak</div></div>
+          </div>
+        </div>
+      </div></div>
+      <div class="tabs">
+        <div class="tb on">⌂<span>Home</span></div>
+        <div class="tb">▷<span>Practice</span></div>
+        <div class="tb">📅<span>Live</span></div>
+        <div class="tb">✦<span>Teachings</span></div>
+        <div class="tb">◓<span>Me</span></div>
+      </div>
+    </div></div>
+  </div>
+
+  <!-- 5. LIBRARY -->
+  <div class="unit">
+    <div class="cap"><b>5 · Practice Library</b>Browse &amp; filter</div>
+    <div class="phone"><div class="screen">
+      <div class="sb lite"><span>9:41</span><span class="r">📶 100%</span></div>
+      <div class="body"><div class="scroll">
+        <div class="pad" style="padding-bottom:8px">
+          <h2 class="h-serif" style="font-size:21px">Practice Library</h2>
+          <div class="in" style="margin-top:12px;color:var(--ink-faint)">🔍 &nbsp;Search practices, mantras…</div>
+          <div class="chiprow" style="margin-top:12px"><span class="chip on">All</span><span class="chip">Kriya</span><span class="chip">Pranayama</span><span class="chip">Mantra</span></div>
+        </div>
+        <div class="pad" style="padding-top:6px">
+          <div class="vcard" style="margin-bottom:12px">
+            <div class="vthumb" style="background:linear-gradient(135deg,#5a1a24,#8a3140)"><span class="dur">27:04</span><div class="play">▶</div><b style="font-size:12px;position:relative;z-index:2" class="serif">Nadi Shuddhi Kriya</b></div>
+          </div>
+          <div class="vcard" style="margin-bottom:12px">
+            <div class="vthumb" style="background:linear-gradient(135deg,#7b2733,#b5562b)"><span class="dur">21:35</span><span class="lock">🔒 Member</span><div class="play">▶</div><b style="font-size:12px;position:relative;z-index:2" class="serif">15-Min Pranayama Reset</b></div>
+          </div>
+          <div class="vcard">
+            <div class="vthumb" style="background:linear-gradient(135deg,#3e2b4d,#6b1f2a)"><span class="dur">18:24</span><div class="play">▶</div><b style="font-size:12px;position:relative;z-index:2" class="serif">Kali Mantra Jaap · 108</b></div>
+          </div>
+        </div>
+      </div></div>
+      <div class="tabs">
+        <div class="tb">⌂<span>Home</span></div>
+        <div class="tb on">▷<span>Practice</span></div>
+        <div class="tb">📅<span>Live</span></div>
+        <div class="tb">✦<span>Teachings</span></div>
+        <div class="tb">◓<span>Me</span></div>
+      </div>
+    </div></div>
+  </div>
+
+  <!-- 6. PLAYER -->
+  <div class="unit">
+    <div class="cap"><b>6 · Video Player</b>The practice itself</div>
+    <div class="phone"><div class="screen" style="background:#140b0c">
+      <div class="sb dark"><span>9:41</span><span class="r">📶 100%</span></div>
+      <div class="body"><div class="scroll">
+        <div style="height:180px;background:linear-gradient(135deg,#5a1a24,#b5562b);position:relative;display:flex;align-items:center;justify-content:center">
+          <div style="width:54px;height:54px;border-radius:50%;background:rgba(255,255,255,.9);display:flex;align-items:center;justify-content:center;font-size:20px;color:var(--maroon)">▶</div>
+          <div style="position:absolute;left:0;right:0;bottom:0;padding:10px 14px">
+            <div style="height:4px;background:rgba(255,255,255,.3);border-radius:4px"><i style="display:block;height:100%;width:35%;background:var(--gold-soft);border-radius:4px"></i></div>
+            <div style="display:flex;justify-content:space-between;color:#fff;font-size:10px;margin-top:5px"><span>9:24</span><span>27:04</span></div>
+          </div>
+        </div>
+        <div class="pad" style="color:#fff">
+          <span class="pillbig">Kriya · Foundational</span>
+          <h2 class="serif" style="font-size:19px;color:#fff;margin-top:10px">Nadi Shuddhi Kriya</h2>
+          <p style="font-size:12.5px;color:rgba(255,255,255,.65);margin-top:6px;line-height:1.7">A purifying practice to cleanse the subtle channels (nadis) and prepare the body for Kundalini awakening.</p>
+          <div style="display:flex;gap:9px;margin-top:14px">
+            <button class="btn gold sm" style="flex:1">♡ Favorite</button>
+            <button class="btn ghost sm" style="flex:1;border-color:var(--gold-soft);color:var(--gold-soft)">⤓ Download</button>
+          </div>
+          <div style="margin-top:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:13px;padding:12px">
+            <div style="font-size:11px;color:var(--gold-soft);font-weight:600">UP NEXT</div>
+            <div style="display:flex;gap:10px;align-items:center;margin-top:9px"><div style="width:42px;height:42px;border-radius:9px;background:linear-gradient(135deg,#7b2733,#b5562b)"></div><div><div style="font-size:12px;color:#fff">Anahata Heart Meditation</div><div style="font-size:10.5px;color:rgba(255,255,255,.5)">39:27</div></div></div>
+          </div>
+        </div>
+      </div></div>
+    </div></div>
+  </div>
+</div>
+
+<!-- ============================================================= FLOW C ============ -->
+<div class="section-label"><div class="n">C</div><h2>Live Class Booking</h2><div class="ln"></div></div>
+<div class="gallery">
+
+  <!-- 7. SERVICES -->
+  <div class="unit">
+    <div class="cap"><b>7 · Join Live</b>Offerings &amp; prices</div>
+    <div class="phone"><div class="screen">
+      <div class="sb lite"><span>9:41</span><span class="r">📶 100%</span></div>
+      <div class="body"><div class="scroll pad">
+        <h2 class="h-serif" style="font-size:21px">Join Live</h2>
+        <p class="muted" style="font-size:12.5px;margin-top:3px">Practice in real time with Yogini Sara</p>
+
+        <div class="listitem" style="flex-direction:column;align-items:stretch;padding:14px;margin-top:14px">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start"><div class="serif" style="font-size:15px;color:var(--maroon-deep)">Shakti Sadhana</div><span class="pillbig">From $5</span></div>
+          <div style="font-size:11.5px;color:var(--ink-soft);margin-top:4px">By donation · weekly live practice</div>
+          <button class="btn sm" style="margin-top:11px">Begin your practice</button>
+        </div>
+
+        <div class="listitem" style="flex-direction:column;align-items:stretch;padding:14px">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start"><div class="serif" style="font-size:15px;color:var(--maroon-deep)">Mahavidya Book Study</div><span class="pillbig">$54</span></div>
+          <div style="font-size:11.5px;color:var(--ink-soft);margin-top:4px">Cohort begins Jul 6 · 10 seats left</div>
+          <button class="btn sm" style="margin-top:11px">Reserve a seat</button>
+        </div>
+
+        <div class="listitem" style="flex-direction:column;align-items:stretch;padding:14px">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start"><div class="serif" style="font-size:15px;color:var(--maroon-deep)">Yogic Counseling</div><span class="pillbig">$108</span></div>
+          <div style="font-size:11.5px;color:var(--ink-soft);margin-top:4px">1:1 private session</div>
+          <button class="btn sm" style="margin-top:11px">Book a session</button>
+        </div>
+      </div></div>
+      <div class="tabs">
+        <div class="tb">⌂<span>Home</span></div>
+        <div class="tb">▷<span>Practice</span></div>
+        <div class="tb on">📅<span>Live</span></div>
+        <div class="tb">✦<span>Teachings</span></div>
+        <div class="tb">◓<span>Me</span></div>
+      </div>
+    </div></div>
+  </div>
+
+  <!-- 8. AVAILABILITY -->
+  <div class="unit">
+    <div class="cap"><b>8 · Choose a time</b>Live availability</div>
+    <div class="phone"><div class="screen">
+      <div class="sb lite"><span>9:41</span><span class="r">📶 100%</span></div>
+      <div class="body"><div class="scroll pad">
+        <div style="font-size:12px;color:var(--maroon)">‹ Back</div>
+        <h2 class="h-serif" style="font-size:18px;margin-top:8px">Shakti Sadhana</h2>
+        <p class="muted" style="font-size:12px">Select a date &amp; time</p>
+        <div style="display:flex;justify-content:space-between;margin-top:14px;font-size:11px" class="faint"><span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span></div>
+        <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:7px">
+          <div class="cd">15</div><div class="cd">16</div><div class="cd on2">17</div><div class="cd">18</div><div class="cd">19</div><div class="cd dot2">20</div><div class="cd">21</div>
+          <div class="cd">22</div><div class="cd dot2">23</div><div class="cd">24</div><div class="cd">25</div><div class="cd">26</div><div class="cd">27</div><div class="cd dot2">28</div>
+        </div>
+        <div class="divider"></div>
+        <div style="font-size:12px;font-weight:600;color:var(--maroon-deep)">Tue, June 17 · available</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:11px">
+          <div class="slot">6:00 AM</div><div class="slot on3">7:30 AM</div>
+          <div class="slot">5:00 PM</div><div class="slot">7:00 PM</div>
+        </div>
+        <button class="btn" style="margin-top:18px">Continue · 7:30 AM</button>
+      </div></div>
+    </div></div>
+    <style>
+      .cd{height:32px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--ink-soft);background:#fff;border:1px solid var(--line);position:relative}
+      .cd.on2{background:var(--maroon);color:#fff;border-color:var(--maroon)}
+      .cd.dot2::after{content:"";position:absolute;bottom:4px;width:4px;height:4px;border-radius:50%;background:var(--gold)}
+      .slot{padding:11px;text-align:center;border-radius:12px;background:#fff;border:1px solid var(--line);font-size:12.5px;font-weight:600;color:var(--ink-soft)}
+      .slot.on3{background:var(--gold-pale);border-color:var(--gold);color:#8a6314}
+    </style>
+  </div>
+
+  <!-- 9. CONFIRMATION -->
+  <div class="unit">
+    <div class="cap"><b>9 · Confirmed</b>Booking &amp; receipt</div>
+    <div class="phone"><div class="screen">
+      <div class="sb lite"><span>9:41</span><span class="r">📶 100%</span></div>
+      <div class="body"><div class="scroll pad" style="text-align:center">
+        <div style="margin-top:18px;width:72px;height:72px;border-radius:50%;background:#EAF4EE;border:1.5px solid var(--green);display:flex;align-items:center;justify-content:center;font-size:34px;color:var(--green);margin-left:auto;margin-right:auto">✓</div>
+        <h2 class="h-serif" style="font-size:20px;margin-top:16px">You're booked</h2>
+        <p class="muted" style="font-size:12.5px;margin-top:4px">A confirmation has been sent to your email</p>
+        <div style="background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:18px;text-align:left">
+          <div class="serif" style="font-size:15px;color:var(--maroon-deep)">Shakti Sadhana</div>
+          <div class="divider" style="margin:11px 0"></div>
+          <div class="rowx"><span class="faint">When</span><span>Tue, Jun 17 · 7:30 AM</span></div>
+          <div class="rowx"><span class="faint">With</span><span>Yogini Sara Singh</span></div>
+          <div class="rowx"><span class="faint">Offering</span><span>$20.00</span></div>
+          <div class="rowx"><span class="faint">Paid via</span><span>PayPal</span></div>
+        </div>
+        <button class="btn gold" style="margin-top:16px">＋ Add to calendar</button>
+        <button class="btn ghost sm" style="margin-top:9px">View my sessions</button>
+      </div></div>
+    </div></div>
+    <style>.rowx{display:flex;justify-content:space-between;font-size:12.5px;padding:5px 0;color:var(--ink)}</style>
+  </div>
+
+  <!-- 10. MY SESSIONS -->
+  <div class="unit">
+    <div class="cap"><b>10 · My Sessions</b>Upcoming &amp; past</div>
+    <div class="phone"><div class="screen">
+      <div class="sb lite"><span>9:41</span><span class="r">📶 100%</span></div>
+      <div class="body"><div class="scroll pad">
+        <h2 class="h-serif" style="font-size:21px">My Sessions</h2>
+        <div class="chiprow" style="margin-top:12px"><span class="chip on">Upcoming</span><span class="chip">Past</span></div>
+        <div style="background:linear-gradient(150deg,var(--maroon),var(--maroon-deep));color:#fff;border-radius:16px;padding:15px;margin-top:14px;position:relative;overflow:hidden">
+          <div class="om-water" style="font-size:80px;bottom:-26px">ॐ</div>
+          <div style="position:relative;z-index:2">
+            <span class="pillbig" style="background:rgba(224,184,99,.2);color:var(--gold-soft)">In 6 hours</span>
+            <div class="serif" style="font-size:16px;margin-top:9px">Shakti Sadhana</div>
+            <div style="font-size:12px;color:rgba(255,255,255,.78);margin-top:3px">Today · 7:30 AM · Live on Zoom</div>
+            <button class="btn gold sm" style="margin-top:11px;width:auto;padding:8px 16px;display:inline-block">Join link</button>
+          </div>
+        </div>
+        <div class="listitem" style="margin-top:12px">
+          <div class="thumbmini" style="background:linear-gradient(135deg,#7b2733,#b5562b)">📖</div>
+          <div style="flex:1"><div style="font-size:13px;font-weight:600">Mahavidya Book Study</div><div class="faint" style="font-size:11px">Starts Jul 6 · 7:00 PM</div></div>
+        </div>
+        <div style="font-size:12px;font-weight:600;color:var(--ink-soft);margin:6px 0 10px">Earlier</div>
+        <div class="listitem">
+          <div class="thumbmini" style="background:#e7ddc9;color:var(--maroon)">✓</div>
+          <div style="flex:1"><div style="font-size:13px;font-weight:600">Yogic Counseling</div><div class="faint" style="font-size:11px">Jun 2 · completed</div></div>
+        </div>
+      </div></div>
+      <div class="tabs">
+        <div class="tb">⌂<span>Home</span></div>
+        <div class="tb">▷<span>Practice</span></div>
+        <div class="tb on">📅<span>Live</span></div>
+        <div class="tb">✦<span>Teachings</span></div>
+        <div class="tb">◓<span>Me</span></div>
+      </div>
+    </div></div>
+  </div>
+</div>
+
+<!-- ============================================================= FLOW D ============ -->
+<div class="section-label"><div class="n">D</div><h2>Membership &amp; Account</h2><div class="ln"></div></div>
+<div class="gallery">
+
+  <!-- 11. MEMBERSHIP -->
+  <div class="unit">
+    <div class="cap"><b>11 · Shakti Sadhana</b>Membership</div>
+    <div class="phone"><div class="screen">
+      <div class="sb dark hgrad" style="padding-top:14px"><span>9:41</span><span class="r">📶 100%</span></div>
+      <div class="body"><div class="scroll">
+        <div class="hgrad" style="padding:8px 20px 24px;color:#fff;position:relative">
+          <div class="om-water">ॐ</div>
+          <div style="position:relative;z-index:2;text-align:center">
+            <div style="font-size:34px;color:var(--gold-soft);font-family:serif">🕉</div>
+            <h2 class="serif" style="font-size:21px;color:#fff;margin-top:6px">Shakti Sadhana</h2>
+            <p style="font-size:12.5px;color:rgba(255,255,255,.78);margin-top:5px">Become a member &amp; deepen your path</p>
+          </div>
+        </div>
+        <div class="pad" style="margin-top:-12px">
+          <div style="background:#fff;border:1.5px solid var(--gold);border-radius:16px;padding:15px;box-shadow:0 8px 20px rgba(74,17,25,.1)">
+            <div style="display:flex;justify-content:space-between;align-items:center"><span class="pillbig">Most chosen</span><div><b class="serif" style="font-size:20px;color:var(--maroon-deep)">$20</b><span class="faint" style="font-size:11px">/mo</span></div></div>
+            <div style="margin-top:11px;font-size:12.5px;display:flex;flex-direction:column;gap:7px">
+              <div>✦ All member-only practices</div>
+              <div>✦ Weekly live Shakti Sadhana</div>
+              <div>✦ Mahavidya teachings library</div>
+              <div>✦ Offline downloads</div>
+            </div>
+            <button class="btn" style="margin-top:13px">Become a member</button>
+          </div>
+          <p class="faint" style="font-size:10.5px;text-align:center;margin-top:10px;line-height:1.6">Billed monthly via the App Store. Cancel anytime. <br>Restore purchases · Terms · Privacy</p>
+        </div>
+      </div></div>
+    </div></div>
+  </div>
+
+  <!-- 12. ACCOUNT -->
+  <div class="unit">
+    <div class="cap"><b>12 · My Account</b>Profile &amp; plan</div>
+    <div class="phone"><div class="screen">
+      <div class="sb lite"><span>9:41</span><span class="r">📶 100%</span></div>
+      <div class="body"><div class="scroll">
+        <div class="pad" style="text-align:center;padding-bottom:6px">
+          <div style="width:66px;height:66px;border-radius:50%;background:linear-gradient(135deg,var(--maroon),var(--maroon-soft));color:var(--gold-soft);display:flex;align-items:center;justify-content:center;font-size:26px;font-family:serif;margin:6px auto 0">N</div>
+          <div class="serif" style="font-size:17px;margin-top:9px;color:var(--maroon-deep)">Nicole S.</div>
+          <div class="faint" style="font-size:11.5px">nicole@email.com</div>
+          <span class="pillbig" style="margin-top:8px">✦ Shakti Sadhana member</span>
+        </div>
+        <div class="pad" style="padding-top:8px">
+          <div class="set">🧘 My favorites <span>›</span></div>
+          <div class="set">⤓ Downloads <span>›</span></div>
+          <div class="set">💳 Membership &amp; billing <span>›</span></div>
+          <div class="set">🔔 Notifications <span>›</span></div>
+          <div class="set">🙏 Make an offering <span>›</span></div>
+          <div class="set">⚙️ Settings <span>›</span></div>
+          <div class="set" style="color:var(--maroon-soft)">↪ Sign out <span></span></div>
+        </div>
+      </div></div>
+      <div class="tabs">
+        <div class="tb">⌂<span>Home</span></div>
+        <div class="tb">▷<span>Practice</span></div>
+        <div class="tb">📅<span>Live</span></div>
+        <div class="tb">✦<span>Teachings</span></div>
+        <div class="tb on">◓<span>Me</span></div>
+      </div>
+    </div></div>
+    <style>.set{display:flex;justify-content:space-between;align-items:center;background:#fff;border:1px solid var(--line);border-radius:13px;padding:13px 14px;font-size:13px;margin-bottom:9px;color:var(--ink)}.set span{color:var(--ink-faint)}</style>
+  </div>
+
+  <!-- 13. NOTIFICATIONS -->
+  <div class="unit">
+    <div class="cap"><b>13 · Reminders</b>Daily sadhana nudges</div>
+    <div class="phone"><div class="screen">
+      <div class="sb lite"><span>9:41</span><span class="r">📶 100%</span></div>
+      <div class="body"><div class="scroll pad">
+        <div style="font-size:12px;color:var(--maroon)">‹ Account</div>
+        <h2 class="h-serif" style="font-size:20px;margin-top:8px">Notifications</h2>
+        <div style="background:linear-gradient(150deg,var(--maroon),var(--maroon-deep));color:#fff;border-radius:16px;padding:15px;margin-top:14px;text-align:center;position:relative;overflow:hidden">
+          <div class="om-water" style="font-size:80px;bottom:-26px">ॐ</div>
+          <div style="position:relative;z-index:2"><div style="font-size:11px;color:var(--gold-soft)">DAILY SADHANA REMINDER</div><div class="serif" style="font-size:26px;margin-top:5px">6:00 AM</div><div style="font-size:11px;color:rgba(255,255,255,.7);margin-top:3px">Brahma Muhurta · before sunrise</div></div>
+        </div>
+        <div style="margin-top:16px">
+          <div class="tog">Daily practice reminder <i class="sw on"></i></div>
+          <div class="tog">Upcoming class alerts <i class="sw on"></i></div>
+          <div class="tog">New practice videos <i class="sw on"></i></div>
+          <div class="tog">Live session starting <i class="sw"></i></div>
+          <div class="tog">Teachings &amp; articles <i class="sw on"></i></div>
+        </div>
+      </div></div>
+    </div></div>
+    <style>
+      .tog{display:flex;justify-content:space-between;align-items:center;background:#fff;border:1px solid var(--line);border-radius:13px;padding:13px 14px;font-size:12.5px;margin-bottom:9px}
+      .sw{width:38px;height:22px;border-radius:14px;background:#d9cdb8;position:relative;transition:.2s}
+      .sw::after{content:"";position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:.2s}
+      .sw.on{background:var(--green)}.sw.on::after{left:18px}
+    </style>
+  </div>
+</div>
+
+<!-- ============================================================= FLOW E ============ -->
+<div class="section-label"><div class="n">E</div><h2>Teachings &amp; Community</h2><div class="ln"></div></div>
+<div class="gallery">
+
+  <!-- 14. TEACHINGS -->
+  <div class="unit">
+    <div class="cap"><b>14 · Teachings</b>Articles feed</div>
+    <div class="phone"><div class="screen">
+      <div class="sb lite"><span>9:41</span><span class="r">📶 100%</span></div>
+      <div class="body"><div class="scroll pad">
+        <h2 class="h-serif" style="font-size:21px">Teachings</h2>
+        <p class="muted" style="font-size:12.5px;margin-top:2px">Wisdom from the lineage</p>
+        <div class="vcard" style="margin-top:14px">
+          <div class="vthumb" style="height:120px;background:linear-gradient(135deg,#5a1a24,#8a3140)"><b style="font-size:14px;position:relative;z-index:2" class="serif">The Awakening of Kundalini Shakti</b></div>
+          <div style="padding:12px"><div class="faint" style="font-size:10.5px">SACRED PHILOSOPHY · 6 min read</div><p style="font-size:12px;color:var(--ink-soft);margin-top:5px;line-height:1.6">Not about becoming something new — but remembering the divine power that has always lived within you…</p></div>
+        </div>
+        <div class="listitem" style="margin-top:12px">
+          <div class="thumbmini" style="background:linear-gradient(135deg,#3e2b4d,#6b1f2a)">卐</div>
+          <div style="flex:1"><div style="font-size:12.5px;font-weight:600;line-height:1.3">Shiva &amp; Shakti: the union within</div><div class="faint" style="font-size:10.5px;margin-top:2px">4 min read</div></div>
+        </div>
+        <div class="listitem">
+          <div class="thumbmini" style="background:linear-gradient(135deg,#7b2733,#b5562b)">🪔</div>
+          <div style="flex:1"><div style="font-size:12.5px;font-weight:600;line-height:1.3">Why we practice at Brahma Muhurta</div><div class="faint" style="font-size:10.5px;margin-top:2px">3 min read</div></div>
+        </div>
+      </div></div>
+      <div class="tabs">
+        <div class="tb">⌂<span>Home</span></div>
+        <div class="tb">▷<span>Practice</span></div>
+        <div class="tb">📅<span>Live</span></div>
+        <div class="tb on">✦<span>Teachings</span></div>
+        <div class="tb">◓<span>Me</span></div>
+      </div>
+    </div></div>
+  </div>
+
+  <!-- 15. ARTICLE -->
+  <div class="unit">
+    <div class="cap"><b>15 · Reading</b>Article view</div>
+    <div class="phone"><div class="screen">
+      <div class="sb dark"><span>9:41</span><span class="r">📶 100%</span></div>
+      <div class="body"><div class="scroll">
+        <div style="height:150px;background:linear-gradient(135deg,#5a1a24,#8a3140);display:flex;align-items:flex-end;padding:14px;position:relative">
+          <div style="position:absolute;top:12px;left:14px;color:#fff;font-size:13px">‹</div>
+          <div style="position:absolute;top:12px;right:14px;color:#fff;font-size:13px">♡</div>
+          <b class="serif" style="color:#fff;font-size:17px;line-height:1.3;position:relative;z-index:2">The Awakening of<br>Kundalini Shakti</b>
+        </div>
+        <div class="pad">
+          <div style="display:flex;align-items:center;gap:9px"><div style="width:30px;height:30px;border-radius:50%;background:var(--maroon);color:var(--gold-soft);display:flex;align-items:center;justify-content:center;font-family:serif;font-size:13px">S</div><div><div style="font-size:11.5px;font-weight:600">Yogini Sara Singh</div><div class="faint" style="font-size:10px">Jun 14 · 6 min read</div></div></div>
+          <div class="divider"></div>
+          <p style="font-size:13px;line-height:1.85;color:var(--ink)">Art of Shakti is devoted to the awakening of Kundalini Shakti — the primordial feminine force that rests within every human being as latent spiritual potential.</p>
+          <p style="font-size:13px;line-height:1.85;color:var(--ink);margin-top:11px">Through disciplined practice — āsana, prāṇāyāma, mantra, mudrā, and meditation — this divine energy is gradually awakened at the base of the spine…</p>
+          <div style="border-left:3px solid var(--gold);padding:4px 0 4px 13px;margin:14px 0;font-family:Georgia,serif;font-style:italic;color:var(--maroon-deep);font-size:13px">"Shakti is the dynamic power of manifestation; Shiva is pure witnessing awareness."</div>
+        </div>
+      </div></div>
+    </div></div>
+  </div>
+
+  <!-- 16. COMMUNITY -->
+  <div class="unit">
+    <div class="cap"><b>16 · Community</b>Stay connected</div>
+    <div class="phone"><div class="screen">
+      <div class="sb lite"><span>9:41</span><span class="r">📶 100%</span></div>
+      <div class="body"><div class="scroll pad">
+        <h2 class="h-serif" style="font-size:21px">Community</h2>
+        <p class="muted" style="font-size:12.5px;margin-top:2px">Walk the path together</p>
+        <div style="background:linear-gradient(135deg,#1faf5a,#0f7a3d);color:#fff;border-radius:16px;padding:15px;margin-top:14px">
+          <div style="display:flex;align-items:center;gap:10px"><div style="font-size:24px">💬</div><div><div style="font-size:14px;font-weight:600">WhatsApp Community</div><div style="font-size:11px;opacity:.85">Updates &amp; connection between sessions</div></div></div>
+          <button class="btn sm" style="background:rgba(255,255,255,.18);margin-top:11px">Join the community</button>
+        </div>
+        <div style="font-size:12px;font-weight:600;color:var(--ink-soft);margin:16px 0 10px">Follow the teachings</div>
+        <div class="soc"><div class="ic" style="background:#E1306C">◎</div> Instagram <span>@artofshakti</span></div>
+        <div class="soc"><div class="ic" style="background:#FF0000">▶</div> YouTube <span>Art of Shakti</span></div>
+        <div class="soc"><div class="ic" style="background:#1DB954">♫</div> Spotify <span>Podcast</span></div>
+        <div class="soc"><div class="ic" style="background:#1877F2">f</div> Facebook <span>theartofshakti</span></div>
+        <div style="background:#fff;border:1px dashed var(--gold);border-radius:14px;padding:14px;margin-top:14px;text-align:center">
+          <div style="font-size:13px;font-weight:600;color:var(--maroon-deep)" class="serif">🙏 Support the Mission</div>
+          <p class="faint" style="font-size:11px;margin-top:4px">Sustained by the generosity of practitioners</p>
+          <button class="btn gold sm" style="margin-top:10px;width:auto;padding:8px 20px;display:inline-block">Make an offering</button>
+        </div>
+      </div></div>
+      <div class="tabs">
+        <div class="tb">⌂<span>Home</span></div>
+        <div class="tb">▷<span>Practice</span></div>
+        <div class="tb">📅<span>Live</span></div>
+        <div class="tb">✦<span>Teachings</span></div>
+        <div class="tb">◓<span>Me</span></div>
+      </div>
+    </div></div>
+    <style>.soc{display:flex;align-items:center;gap:11px;background:#fff;border:1px solid var(--line);border-radius:13px;padding:11px 13px;font-size:12.5px;font-weight:600;margin-bottom:9px}.soc .ic{width:30px;height:30px;border-radius:9px;color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px}.soc span{margin-left:auto;color:var(--ink-faint);font-weight:500;font-size:11px}</style>
+  </div>
+</div>
+
+<div class="footer">
+  <div class="om">ॐ</div>
+  <p style="margin-top:8px;max-width:560px;margin-left:auto;margin-right:auto;line-height:1.7">16 screens across 5 flows — a visual prototype for the Art of Shakti mobile app, offered as seva. Real screens, brand, and content; colors and copy can be refined together. No code yet — this is for feeling the experience and sharing with Yogini Sara.</p>
+  <p style="margin-top:12px;color:rgba(255,255,255,.35)">Prepared June 17, 2026 · Designed in the Shakti palette</p>
+</div>
+
+</body>
+</html>

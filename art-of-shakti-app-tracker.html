@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Art of Shakti — Mobile App Project Tracker</title>
+<style>
+  :root{
+    --maroon:#6B1F2A;
+    --maroon-deep:#4A1119;
+    --gold:#C9962E;
+    --gold-soft:#E0B863;
+    --cream:#F7F1E6;
+    --cream-2:#EFE6D5;
+    --ink:#2C2420;
+    --ink-soft:#5C5048;
+    --green:#3E7C54;
+    --blue:#2F6F8F;
+    --rust:#B5562B;
+    --line:#E2D6C2;
+    --card:#FFFFFF;
+    --shadow:0 6px 24px rgba(74,17,25,.08);
+    --shadow-lg:0 12px 40px rgba(74,17,25,.14);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    color:var(--ink);
+    background:var(--cream);
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4{font-family:Georgia,"Times New Roman",serif;font-weight:600;line-height:1.25;color:var(--maroon-deep)}
+  a{color:var(--maroon)}
+
+  /* ---------- Layout ---------- */
+  .wrap{display:flex;max-width:1400px;margin:0 auto;min-height:100vh}
+  nav.side{
+    width:250px;flex-shrink:0;position:sticky;top:0;height:100vh;overflow-y:auto;
+    background:linear-gradient(165deg,var(--maroon-deep),var(--maroon));
+    color:var(--cream);padding:26px 0;
+  }
+  nav.side .brand{padding:0 24px 18px;border-bottom:1px solid rgba(255,255,255,.12);margin-bottom:14px}
+  nav.side .brand .om{font-size:30px;color:var(--gold-soft)}
+  nav.side .brand h2{color:#fff;font-size:18px;margin-top:4px}
+  nav.side .brand p{font-size:11.5px;color:rgba(255,255,255,.6);letter-spacing:.04em;text-transform:uppercase;margin-top:3px}
+  nav.side a{
+    display:flex;align-items:center;gap:10px;color:rgba(255,255,255,.82);text-decoration:none;
+    padding:9px 24px;font-size:13.5px;border-left:3px solid transparent;transition:.15s;
+  }
+  nav.side a:hover{background:rgba(0,0,0,.18);color:#fff}
+  nav.side a.active{background:rgba(0,0,0,.25);color:#fff;border-left-color:var(--gold)}
+  nav.side a .ic{width:18px;text-align:center;opacity:.9}
+  nav.side .progwrap{padding:16px 24px;margin-top:14px;border-top:1px solid rgba(255,255,255,.12)}
+  nav.side .progwrap .lbl{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:rgba(255,255,255,.6);margin-bottom:7px}
+  nav.side .bar{height:8px;background:rgba(0,0,0,.28);border-radius:6px;overflow:hidden}
+  nav.side .bar > i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--gold-soft));border-radius:6px;transition:width .5s}
+  nav.side .pct{font-size:12px;color:var(--gold-soft);margin-top:6px;font-weight:600}
+
+  main{flex:1;min-width:0;padding:0 0 80px}
+
+  /* ---------- Hero ---------- */
+  header.hero{
+    background:
+      radial-gradient(circle at 80% -10%, rgba(201,150,46,.22), transparent 55%),
+      linear-gradient(150deg,var(--maroon),var(--maroon-deep));
+    color:var(--cream);padding:54px 50px 46px;position:relative;overflow:hidden;
+  }
+  header.hero::after{
+    content:"ॐ";position:absolute;right:36px;bottom:-26px;font-size:200px;color:rgba(255,255,255,.05);
+    font-family:serif;line-height:1;pointer-events:none;
+  }
+  header.hero .kicker{text-transform:uppercase;letter-spacing:.22em;font-size:12px;color:var(--gold-soft);margin-bottom:14px}
+  header.hero h1{color:#fff;font-size:38px;max-width:760px}
+  header.hero p.sub{font-size:16.5px;color:rgba(255,255,255,.85);max-width:680px;margin-top:14px}
+  header.hero .meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+  header.hero .chip{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);padding:6px 14px;border-radius:30px;font-size:12.5px;color:#fff}
+
+  /* ---------- Sections ---------- */
+  section{padding:40px 50px;border-bottom:1px solid var(--line);scroll-margin-top:10px}
+  section > .eyebrow{display:flex;align-items:center;gap:10px;text-transform:uppercase;letter-spacing:.14em;font-size:11.5px;color:var(--gold);font-weight:700;margin-bottom:6px}
+  section > .eyebrow .num{background:var(--maroon);color:#fff;width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-family:Georgia,serif}
+  section > h2{font-size:27px;margin-bottom:8px}
+  section > p.lead{color:var(--ink-soft);font-size:15.5px;max-width:840px;margin-bottom:8px}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 24px;box-shadow:var(--shadow);margin-top:18px}
+  .grid{display:grid;gap:16px;margin-top:18px}
+  .g2{grid-template-columns:repeat(2,1fr)}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .g4{grid-template-columns:repeat(4,1fr)}
+  @media(max-width:1100px){.g3,.g4{grid-template-columns:repeat(2,1fr)}}
+
+  .tile{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:18px 20px;box-shadow:var(--shadow);transition:.18s}
+  .tile:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg)}
+  .tile .ti{font-size:23px;margin-bottom:8px}
+  .tile h4{font-size:15.5px;margin-bottom:6px}
+  .tile p{font-size:13.5px;color:var(--ink-soft)}
+
+  .pill{display:inline-block;padding:3px 11px;border-radius:20px;font-size:11.5px;font-weight:600;letter-spacing:.02em}
+  .pill.rec{background:#E8F2EC;color:var(--green)}
+  .pill.warn{background:#FBEFE2;color:var(--rust)}
+  .pill.info{background:#E7F0F4;color:var(--blue)}
+  .pill.gold{background:#FBF1DA;color:#9A6E14}
+
+  table{width:100%;border-collapse:collapse;margin-top:16px;font-size:13.7px;background:var(--card);border-radius:12px;overflow:hidden;box-shadow:var(--shadow)}
+  th{background:var(--maroon);color:#fff;text-align:left;padding:12px 15px;font-family:Georgia,serif;font-weight:600;font-size:13px}
+  td{padding:11px 15px;border-bottom:1px solid var(--line);vertical-align:top}
+  tr:last-child td{border-bottom:none}
+  tr:nth-child(even) td{background:#FBF8F2}
+
+  .callout{border-left:4px solid var(--gold);background:#FBF4E4;padding:15px 20px;border-radius:0 10px 10px 0;margin-top:18px;font-size:14px}
+  .callout.warn{border-left-color:var(--rust);background:#FBEFE7}
+  .callout.good{border-left-color:var(--green);background:#EDF5EF}
+  .callout strong{color:var(--maroon-deep)}
+
+  ul.clean{list-style:none;margin-top:10px}
+  ul.clean li{position:relative;padding-left:22px;margin-bottom:7px;font-size:14px;color:var(--ink-soft)}
+  ul.clean li::before{content:"❖";position:absolute;left:0;color:var(--gold);font-size:11px;top:2px}
+
+  /* ---------- Phase / roadmap ---------- */
+  .phase{display:flex;gap:18px;margin-top:20px}
+  .phase .rail{flex-shrink:0;display:flex;flex-direction:column;align-items:center}
+  .phase .dot{width:34px;height:34px;border-radius:50%;background:var(--maroon);color:#fff;display:flex;align-items:center;justify-content:center;font-family:Georgia,serif;font-weight:600;box-shadow:0 0 0 5px #fbeedb}
+  .phase .ln{flex:1;width:2px;background:var(--line);margin:5px 0}
+  .phase .body{flex:1;background:var(--card);border:1px solid var(--line);border-radius:13px;padding:18px 22px;box-shadow:var(--shadow);margin-bottom:6px}
+  .phase .body .h{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px}
+  .phase .body h4{font-size:17px}
+  .phase .body .dur{font-size:12px;color:var(--ink-soft);background:var(--cream-2);padding:3px 11px;border-radius:18px}
+
+  /* ---------- Tracker ---------- */
+  .tracker-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;margin-top:6px}
+  .tracker-tools{display:flex;gap:8px;align-items:center}
+  .btn{border:1px solid var(--line);background:#fff;color:var(--maroon);padding:7px 14px;border-radius:8px;font-size:12.5px;cursor:pointer;font-weight:600;transition:.15s}
+  .btn:hover{background:var(--maroon);color:#fff;border-color:var(--maroon)}
+  .phase-block{margin-top:18px}
+  .phase-block .pb-head{display:flex;align-items:center;gap:12px;cursor:pointer;padding:13px 18px;background:linear-gradient(100deg,var(--cream-2),#fff);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}
+  .phase-block .pb-head:hover{background:var(--cream-2)}
+  .phase-block .pb-head h4{flex:1;font-size:16px}
+  .phase-block .pb-head .mini{font-size:12px;color:var(--ink-soft);font-weight:600}
+  .phase-block .pb-head .minibar{width:90px;height:7px;background:var(--cream-2);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+  .phase-block .pb-head .minibar > i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--green),#5fa877);transition:width .4s}
+  .phase-block .pb-head .arr{transition:.2s;color:var(--maroon);font-size:13px}
+  .phase-block.collapsed .arr{transform:rotate(-90deg)}
+  .phase-block.collapsed .tasklist{display:none}
+  .tasklist{margin:8px 0 0;padding:6px 6px 6px}
+  .task{display:flex;align-items:flex-start;gap:12px;padding:11px 14px;border-radius:10px;transition:.12s}
+  .task:hover{background:#FBF8F2}
+  .task input[type=checkbox]{appearance:none;-webkit-appearance:none;width:21px;height:21px;border:2px solid var(--gold);border-radius:6px;cursor:pointer;flex-shrink:0;margin-top:2px;position:relative;transition:.15s;background:#fff}
+  .task input[type=checkbox]:checked{background:var(--green);border-color:var(--green)}
+  .task input[type=checkbox]:checked::after{content:"✓";position:absolute;color:#fff;font-size:13px;font-weight:700;left:4px;top:-1px}
+  .task .tx{flex:1}
+  .task .tx .tt{font-size:14.2px;font-weight:600;color:var(--ink)}
+  .task .tx .td{font-size:12.8px;color:var(--ink-soft);margin-top:1px}
+  .task.done .tx .tt{text-decoration:line-through;color:var(--ink-soft);opacity:.7}
+  .task .tag{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;padding:2px 8px;border-radius:12px;align-self:flex-start;margin-top:3px;flex-shrink:0}
+  .tag.dev{background:#E7F0F4;color:var(--blue)}
+  .tag.design{background:#F3E8F0;color:#8E3B73}
+  .tag.ops{background:#FBF1DA;color:#9A6E14}
+  .tag.content{background:#E8F2EC;color:var(--green)}
+
+  .stat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:18px}
+  @media(max-width:1100px){.stat-row{grid-template-columns:repeat(2,1fr)}}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:18px;text-align:center;box-shadow:var(--shadow)}
+  .stat .v{font-family:Georgia,serif;font-size:28px;color:var(--maroon);font-weight:600}
+  .stat .k{font-size:12px;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.05em;margin-top:3px}
+
+  footer{padding:30px 50px;color:var(--ink-soft);font-size:12.5px;text-align:center}
+  .src{font-size:12px;color:var(--ink-soft)}
+  .src a{color:var(--maroon)}
+
+  .menu-toggle{display:none}
+  @media(max-width:900px){
+    nav.side{position:fixed;left:-260px;z-index:50;transition:.25s;box-shadow:var(--shadow-lg)}
+    nav.side.open{left:0}
+    .menu-toggle{display:flex;position:fixed;top:14px;left:14px;z-index:60;background:var(--maroon);color:#fff;border:none;width:44px;height:44px;border-radius:10px;font-size:20px;align-items:center;justify-content:center;cursor:pointer;box-shadow:var(--shadow-lg)}
+    header.hero{padding:70px 24px 36px}
+    section{padding:32px 24px}
+    .g2,.g3,.g4{grid-template-columns:1fr}
+    header.hero h1{font-size:28px}
+  }
+</style>
+</head>
+<body>
+<button class="menu-toggle" onclick="document.querySelector('nav.side').classList.toggle('open')">☰</button>
+<div class="wrap">
+
+  <!-- ============ SIDEBAR ============ -->
+  <nav class="side">
+    <div class="brand">
+      <div class="om">ॐ</div>
+      <h2>Art of Shakti</h2>
+      <p>Mobile App Build</p>
+    </div>
+    <a href="#overview" class="navlink active"><span class="ic">◈</span> Overview</a>
+    <a href="#site" class="navlink"><span class="ic">❂</span> Current Platform</a>
+    <a href="#approach" class="navlink"><span class="ic">⟁</span> Recommended Approach</a>
+    <a href="#stack" class="navlink"><span class="ic">⚙</span> Tech Stack</a>
+    <a href="#features" class="navlink"><span class="ic">✦</span> Feature Breakdown</a>
+    <a href="#payments" class="navlink"><span class="ic">₹</span> Payments & Store Rules</a>
+    <a href="#roadmap" class="navlink"><span class="ic">➶</span> Roadmap & Timeline</a>
+    <a href="#costs" class="navlink"><span class="ic">◆</span> Costs</a>
+    <a href="#risks" class="navlink"><span class="ic">⚠</span> Risks</a>
+    <a href="#tracker" class="navlink"><span class="ic">☑</span> Live Task Tracker</a>
+    <div class="progwrap">
+      <div class="lbl">Overall progress</div>
+      <div class="bar"><i id="navbar-fill"></i></div>
+      <div class="pct"><span id="navbar-pct">0%</span> complete</div>
+    </div>
+  </nav>
+
+  <main>
+    <!-- ============ HERO ============ -->
+    <header class="hero">
+      <div class="kicker">Project Blueprint · Research Report · Living Tracker</div>
+      <h1>Building the Art of Shakti Mobile App</h1>
+      <p class="sub">A complete plan for a cross-platform iOS &amp; Android app — bringing the practice library, live class booking, Shakti Sadhana membership, and community into one sacred space in your pocket.</p>
+      <div class="meta">
+        <span class="chip">📱 iOS + Android (one codebase)</span>
+        <span class="chip">🧩 Powered by Wix Headless</span>
+        <span class="chip">🎥 Video · Booking · Membership · Community</span>
+        <span class="chip">📅 Prepared June 17, 2026</span>
+      </div>
+    </header>
+
+    <!-- ============ OVERVIEW ============ -->
+    <section id="overview">
+      <div class="eyebrow"><span class="num">1</span> Executive Overview</div>
+      <h2>What we're building, in one breath</h2>
+      <p class="lead">The Art of Shakti website already runs a complete spiritual business on Wix: a video practice library, paid &amp; donation-based class bookings, a Shakti Sadhana membership, the Mahavidya study circle, teachings, and a WhatsApp community. The goal is to wrap all of this into a beautiful, native-feeling mobile app for both iPhone and Android — without rebuilding the business from scratch.</p>
+
+      <div class="callout good">
+        <strong>The key insight that shapes everything:</strong> Your site is built on Wix, and Wix now offers <em>"Headless"</em> APIs that expose your bookings, members, pricing plans, and content to any external app. So we don't replace your backend — we keep Wix running the business and build a fresh mobile front-end on top of it. This is exactly how a Miami agency recently shipped a Flutter fitness app (membership + video library + social feed) entirely on Wix Headless in mid-2026.
+      </div>
+
+      <div class="stat-row">
+        <div class="stat"><div class="v">4</div><div class="k">MVP Pillars</div></div>
+        <div class="stat"><div class="v">1</div><div class="k">Shared Codebase</div></div>
+        <div class="stat"><div class="v">~4–6 mo</div><div class="k">To First Release</div></div>
+        <div class="stat"><div class="v">Wix</div><div class="k">Backend Reused</div></div>
+      </div>
+
+      <div class="grid g4">
+        <div class="tile"><div class="ti">🎥</div><h4>Practice Library</h4><p>Stream Kundalini &amp; Kriya videos, organized by category, with search, favorites, and offline download.</p></div>
+        <div class="tile"><div class="ti">📅</div><h4>Live Class Booking</h4><p>Browse, book and pay for Shakti Sadhana, Mahavidya study &amp; yogic counseling, with calendar &amp; reminders.</p></div>
+        <div class="tile"><div class="ti">🔑</div><h4>Membership Access</h4><p>Sign in once, unlock member-only content and the Sadhana experience, manage account &amp; renewals.</p></div>
+        <div class="tile"><div class="ti">🔔</div><h4>Community &amp; Nudges</h4><p>Push reminders for daily sadhana &amp; upcoming classes, plus a doorway into the WhatsApp community.</p></div>
+      </div>
+    </section>
+
+    <!-- ============ CURRENT PLATFORM ============ -->
+    <section id="site">
+      <div class="eyebrow"><span class="num">2</span> What Already Exists</div>
+      <h2>Auditing the current Art of Shakti platform</h2>
+      <p class="lead">Before writing a line of code, here's everything the website already does. Each of these becomes either a feature to bring into the app or a system the app connects to.</p>
+
+      <table>
+        <tr><th style="width:24%">Area on the website</th><th style="width:40%">What it does today</th><th>What it becomes in the app</th></tr>
+        <tr><td><strong>Practice Library</strong> (/videos)</td><td>Embedded YouTube practice videos (Nadi Shuddhi, chakra meditations, pranayama, mantra jaap)</td><td>In-app video player with categories, search &amp; favorites; optionally gated for members</td></tr>
+        <tr><td><strong>Join Live</strong> (/book-online)</td><td>Wix Bookings calendar — Shakti Sadhana (by donation &amp; $20), Mahavidya Book Study ($54), Yogic Counseling ($108)</td><td>Native booking flow with availability, payment, and calendar add</td></tr>
+        <tr><td><strong>Shakti Sadhana</strong> (/membership)</td><td>Wix paid membership / pricing plans</td><td>App login + subscription, member-only content unlocking</td></tr>
+        <tr><td><strong>Mahavidya Study Circle</strong></td><td>Cohort-based book study starting Jul 6</td><td>Course/cohort module with schedule &amp; materials</td></tr>
+        <tr><td><strong>Teachings</strong> (/articles)</td><td>Written articles &amp; blog (Wix Blog / CMS)</td><td>In-app readable teachings feed</td></tr>
+        <tr><td><strong>Community</strong></td><td>WhatsApp community, Instagram, Facebook, YouTube, Spotify podcast</td><td>Deep links + push notifications; community hub screen</td></tr>
+        <tr><td><strong>Support / Offerings</strong></td><td>PayPal donations ("Make an Offering")</td><td>Donation flow (handled carefully per app-store rules — see §6)</td></tr>
+        <tr><td><strong>Founder &amp; About</strong></td><td>Yogini Sara Singh bio, lineage, mission</td><td>About / lineage screen</td></tr>
+      </table>
+
+      <div class="callout">
+        <strong>Two things worth confirming early:</strong> (1) whether the practice videos are hosted on YouTube only or also uploaded to Wix — this affects how the in-app player works; and (2) which Wix premium plan the site is on, since Wix Headless API access and the Bookings/Pricing Plans features depend on the plan. Both are quick checks in the Wix dashboard.
+      </div>
+    </section>
+
+    <!-- ============ APPROACH ============ -->
+    <section id="approach">
+      <div class="eyebrow"><span class="num">3</span> The Strategy</div>
+      <h2>Recommended approach: one app, two stores, Wix in the back</h2>
+      <p class="lead">You chose a cross-platform build, and that's the right call. Here's the architecture in plain terms and why each piece is chosen.</p>
+
+      <div class="grid g3">
+        <div class="tile"><div class="ti">📱</div><h4>One front-end, both platforms</h4><p>A single cross-platform codebase compiles to a true native app on <strong>both iPhone and Android</strong> — roughly half the build &amp; maintenance cost of two separate native apps.</p></div>
+        <div class="tile"><div class="ti">🧩</div><h4>Wix Headless backend</h4><p>Bookings, members, pricing plans, blog &amp; content stay in Wix and are reached through Wix's official REST/SDK APIs. Your existing dashboard keeps working.</p></div>
+        <div class="tile"><div class="ti">🔐</div><h4>Shared business data</h4><p>Website and app read from the <strong>same</strong> Wix data, so a class booked in the app shows up everywhere. One source of truth.</p></div>
+      </div>
+
+      <div class="card">
+        <h4 style="margin-bottom:10px">How the pieces talk to each other</h4>
+        <div style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;background:#FBF6EC;border:1px solid var(--line);border-radius:10px;padding:18px;line-height:2;color:var(--ink)">
+          📱 <strong>Mobile App</strong> (React Native or Flutter)<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;│ &nbsp;reads/writes via Wix SDK + OAuth<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;▼<br>
+          🧩 <strong>Wix Headless APIs</strong> &nbsp;— Bookings · Members · Pricing Plans · Blog/CMS · Stores<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;│<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;├──▶ 🎥 Video host (YouTube / Wix / Mux) &nbsp;— streams the practices<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;├──▶ 💳 Payments (App Store / Play / Stripe / PayPal) — see §6<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;└──▶ 🔔 Push service (Firebase / Expo / OneSignal) — reminders<br>
+        </div>
+        <p style="font-size:13px;color:var(--ink-soft);margin-top:12px">The website continues to run exactly as it does now. The app is simply a second, mobile-native window into the same world.</p>
+      </div>
+
+      <div class="callout warn">
+        <strong>The one honest caveat:</strong> Wix Headless is powerful but its APIs don't cover <em>every</em> single Wix feature, and capabilities are still expanding. Early in the build we'll do a short "spike" — a throwaway test app that confirms each API we need (booking availability, member login, pricing plans) actually returns what we expect. This de-risks the whole project for a week of effort. It's the first real task in the tracker.
+      </div>
+    </section>
+
+    <!-- ============ STACK ============ -->
+    <section id="stack">
+      <div class="eyebrow"><span class="num">4</span> Tools of the Trade</div>
+      <h2>The technology stack</h2>
+      <p class="lead">Recommended building blocks. Nothing here is locked in stone — but these are the well-trodden, well-supported choices for an app like this in 2026.</p>
+
+      <table>
+        <tr><th style="width:22%">Layer</th><th style="width:30%">Recommendation</th><th>Why</th></tr>
+        <tr><td><strong>App framework</strong></td><td>React Native (Expo) <span class="pill rec">Recommended</span><br><span style="font-size:12px;color:var(--ink-soft)">Flutter is an equally strong alternative</span></td><td>Largest talent pool (3–5× more developers than Flutter), huge plugin ecosystem, and Wix's own JavaScript SDK drops in naturally. Flutter wins slightly on raw rendering, and there's a proven Wix-Headless Flutter example — so either is safe.</td></tr>
+        <tr><td><strong>Backend / business logic</strong></td><td>Wix Headless (REST + JS SDK)</td><td>Reuses everything you've already built; no separate server to maintain.</td></tr>
+        <tr><td><strong>Auth</strong></td><td>Wix Members + OAuth</td><td>Same login as the website; one account across web &amp; app.</td></tr>
+        <tr><td><strong>Video playback</strong></td><td>YouTube IFrame / native player, or Mux/Wix video if self-hosted</td><td>Depends on where videos live. YouTube is free but shows the YouTube brand; Mux/Wix gives a clean, branded, gated player.</td></tr>
+        <tr><td><strong>Payments</strong></td><td>Apple IAP + Google Play Billing (subscriptions) · Stripe/PayPal (donations, via web)</td><td>Store rules require IAP for digital subscriptions; donations are handled outside the stores. Detailed in §6.</td></tr>
+        <tr><td><strong>Push notifications</strong></td><td>Firebase Cloud Messaging + Expo Notifications (or OneSignal)</td><td>Free, reliable, cross-platform; powers sadhana reminders &amp; class alerts.</td></tr>
+        <tr><td><strong>Analytics</strong></td><td>Firebase Analytics / PostHog</td><td>Understand which practices resonate; free tiers are generous.</td></tr>
+        <tr><td><strong>Crash &amp; error monitoring</strong></td><td>Sentry</td><td>Catch problems before users report them.</td></tr>
+        <tr><td><strong>Design</strong></td><td>Figma</td><td>Screen designs &amp; a small design system reflecting the Shakti brand (maroon, gold, cream).</td></tr>
+      </table>
+    </section>
+
+    <!-- ============ FEATURES ============ -->
+    <section id="features">
+      <div class="eyebrow"><span class="num">5</span> The Four Pillars</div>
+      <h2>Feature breakdown</h2>
+      <p class="lead">You selected all four pillars for the first version. Here's what each one actually contains, broken into the real pieces of work.</p>
+
+      <div class="grid g2">
+        <div class="card">
+          <h4>🎥 Practice Video Library</h4>
+          <ul class="clean">
+            <li>Browse practices by category (kriya, pranayama, meditation, mantra, chakra)</li>
+            <li>In-app video player with playback controls &amp; resume-where-you-left-off</li>
+            <li>Search &amp; filter by length, theme, or chakra</li>
+            <li>Favorites / "my practice" saved list</li>
+            <li>Optional member-gating (free previews vs. member-only)</li>
+            <li>Stretch: offline download for practice without signal</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>📅 Live Class Booking &amp; Payments</h4>
+          <ul class="clean">
+            <li>Service list: Shakti Sadhana (donation &amp; $20), Mahavidya ($54), Counseling ($108)</li>
+            <li>Real-time availability from Wix Bookings</li>
+            <li>Book + pay in-flow; confirmation &amp; receipt</li>
+            <li>"Add to calendar" + automatic class reminders</li>
+            <li>My upcoming &amp; past sessions</li>
+            <li>Cancel / reschedule per your policy</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>🔑 Membership &amp; Content Gating</h4>
+          <ul class="clean">
+            <li>Sign up / log in with the same Wix member account as the website</li>
+            <li>Shakti Sadhana subscription purchase &amp; renewal</li>
+            <li>Unlock member-only videos, the live Sadhana, &amp; Mahavidya materials</li>
+            <li>Account screen: plan status, billing, profile</li>
+            <li>Restore purchases (required by Apple)</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>🔔 Community &amp; Notifications</h4>
+          <ul class="clean">
+            <li>Daily sadhana reminder (user-set time)</li>
+            <li>Push alerts for upcoming booked classes &amp; new content</li>
+            <li>Community hub: WhatsApp, Instagram, YouTube, Spotify deep links</li>
+            <li>Teachings / articles feed from Wix Blog</li>
+            <li>Stretch: in-app announcements from Yogini Sara</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="callout">
+        <strong>A gentle scoping note:</strong> all four pillars in version one is ambitious but very doable because Wix already powers the hard parts. If timeline gets tight, the natural "trim line" is to ship Video Library + Booking + Login first, and fast-follow with subscriptions-in-app and offline downloads. The tracker is ordered so you could stop at any phase and still have a real, shippable app.
+      </div>
+    </section>
+
+    <!-- ============ PAYMENTS ============ -->
+    <section id="payments">
+      <div class="eyebrow"><span class="num">6</span> The Tricky Part</div>
+      <h2>Payments &amp; app-store rules — read this carefully</h2>
+      <p class="lead">This is the single most important section, because getting it wrong is the #1 reason apps get rejected. The rules differ for <em>subscriptions</em>, <em>one-off class bookings</em>, and <em>donations</em>.</p>
+
+      <div class="grid g3">
+        <div class="tile"><div class="ti">🔑</div><h4>Membership subscriptions</h4><p><strong>Generally must use in-app purchase</strong> (Apple IAP / Google Play Billing) because they unlock digital content. Stores take ~15–30%. There are newer external-payment options (see below), but plan for IAP as the baseline.</p></div>
+        <div class="tile"><div class="ti">📅</div><h4>Live class bookings</h4><p>A live, real-time class with a teacher is a <strong>real-world service</strong>, which Apple &amp; Google generally allow to be paid <strong>outside</strong> IAP (like Stripe/PayPal). This is the same category as booking a fitness class or a consultation.</p></div>
+        <div class="tile"><div class="ti">🙏</div><h4>Donations / offerings</h4><p>Genuine charitable donations <strong>must not</strong> go through IAP — Apple requires them to use a different method (e.g., PayPal in a browser). If offerings aren't to a registered nonprofit, they may be treated differently, so this needs a clear decision.</p></div>
+      </div>
+
+      <div class="callout warn">
+        <strong>The 2026 landscape is shifting in your favor.</strong> Following U.S. court rulings (Epic v. Apple) and the EU's Digital Markets Act, Apple now allows apps to include external payment links in the U.S., and the court has restricted Apple's ability to charge commission on those external purchases. "Reader app" entitlements can also let an app link out to a website for sign-up. <em>However</em>, these paths add compliance complexity and the rules are still settling — so the safe plan is: <strong>build IAP for subscriptions, use external web payment for bookings &amp; donations, and revisit external-payment-for-subscriptions as a later optimization.</strong>
+      </div>
+
+      <table>
+        <tr><th>What's being paid for</th><th>Recommended method</th><th>Store fee</th><th>Why</th></tr>
+        <tr><td>Shakti Sadhana membership (recurring)</td><td>Apple IAP / Google Play Billing</td><td>~15–30%</td><td>Digital recurring content — store policy default</td></tr>
+        <tr><td>One-off live class booking</td><td>Stripe / PayPal (web checkout)</td><td>~3%</td><td>Real-world scheduled service — allowed outside IAP</td></tr>
+        <tr><td>Yogic counseling session</td><td>Stripe / PayPal (web checkout)</td><td>~3%</td><td>1:1 real-world service</td></tr>
+        <tr><td>Donations / offerings</td><td>PayPal / web, never IAP</td><td>~3%</td><td>Apple prohibits charitable donations via IAP</td></tr>
+      </table>
+
+      <div class="callout good">
+        <strong>Plain-language takeaway:</strong> the app can take money for classes and donations the same low-fee way the website does today. Only the recurring membership likely owes the stores a cut — and that's the one area where we'll watch the evolving 2026 external-payment rules to potentially reduce fees later. We'll confirm exact treatment with the latest guidelines before submission.
+      </div>
+    </section>
+
+    <!-- ============ ROADMAP ============ -->
+    <section id="roadmap">
+      <div class="eyebrow"><span class="num">7</span> The Path</div>
+      <h2>Roadmap &amp; timeline</h2>
+      <p class="lead">Six phases from blank slate to a living app in two stores. Timelines assume focused part-time-to-full-time effort with the two of us working together; treat them as a rhythm, not a deadline.</p>
+
+      <div class="phase">
+        <div class="rail"><div class="dot">0</div><div class="ln"></div></div>
+        <div class="body"><div class="h"><h4>Phase 0 — Foundations &amp; the Wix spike</h4><span class="dur">~1–2 weeks</span></div>
+        <p style="font-size:14px;color:var(--ink-soft)">Confirm Wix plan &amp; API access, register Apple ($99/yr) &amp; Google ($25 once) developer accounts, and build a throwaway test that proves we can read bookings, log a member in, and read a pricing plan. <strong>De-risks everything.</strong></p></div>
+      </div>
+      <div class="phase">
+        <div class="rail"><div class="dot">1</div><div class="ln"></div></div>
+        <div class="body"><div class="h"><h4>Phase 1 — Design &amp; project skeleton</h4><span class="dur">~2–3 weeks</span></div>
+        <p style="font-size:14px;color:var(--ink-soft)">Brand-aligned Figma screens (maroon/gold/cream), navigation, design system, and an empty-but-running app shell on both platforms with the Wix SDK wired in.</p></div>
+      </div>
+      <div class="phase">
+        <div class="rail"><div class="dot">2</div><div class="ln"></div></div>
+        <div class="body"><div class="h"><h4>Phase 2 — Practice Library + Auth</h4><span class="dur">~3–4 weeks</span></div>
+        <p style="font-size:14px;color:var(--ink-soft)">Member login, the video library with categories &amp; player, favorites, and basic content gating. This is the first thing that feels like a real app.</p></div>
+      </div>
+      <div class="phase">
+        <div class="rail"><div class="dot">3</div><div class="ln"></div></div>
+        <div class="body"><div class="h"><h4>Phase 3 — Booking &amp; payments</h4><span class="dur">~3–4 weeks</span></div>
+        <p style="font-size:14px;color:var(--ink-soft)">Live class booking from Wix availability, web checkout for bookings/donations, confirmations, and "my sessions." The revenue engine.</p></div>
+      </div>
+      <div class="phase">
+        <div class="rail"><div class="dot">4</div><div class="ln"></div></div>
+        <div class="body"><div class="h"><h4>Phase 4 — Subscriptions, community &amp; notifications</h4><span class="dur">~2–3 weeks</span></div>
+        <p style="font-size:14px;color:var(--ink-soft)">In-app membership purchase (IAP), restore purchases, push notifications &amp; daily reminders, community hub, and the teachings feed.</p></div>
+      </div>
+      <div class="phase">
+        <div class="rail"><div class="dot">5</div><div class="ln"></div></div>
+        <div class="body"><div class="h"><h4>Phase 5 — Polish, test &amp; launch</h4><span class="dur">~2–3 weeks</span></div>
+        <p style="font-size:14px;color:var(--ink-soft)">Beta testing (TestFlight + Google Play internal), accessibility, store listings &amp; screenshots, privacy policy, and submission to both stores.</p></div>
+      </div>
+      <div class="phase">
+        <div class="rail"><div class="dot">∞</div></div>
+        <div class="body"><div class="h"><h4>Phase 6 — Live &amp; iterating</h4><span class="dur">ongoing</span></div>
+        <p style="font-size:14px;color:var(--ink-soft)">Monitor crashes &amp; analytics, ship offline downloads, the Mahavidya cohort module, and respond to what practitioners actually use.</p></div>
+      </div>
+
+      <div class="callout"><strong>Realistic total to first release:</strong> roughly <strong>4–6 months</strong> of steady work for the full four-pillar app, or as little as <strong>~3 months</strong> if we ship the trimmed "Library + Booking + Login" version first and fast-follow the rest.</div>
+    </section>
+
+    <!-- ============ COSTS ============ -->
+    <section id="costs">
+      <div class="eyebrow"><span class="num">8</span> What It Costs to Run</div>
+      <h2>Budget &amp; recurring costs</h2>
+      <p class="lead">Since we're building this together rather than hiring an agency, the big "developer salary" line largely disappears. What remains are the unavoidable platform fees and a few service subscriptions — most have free tiers that carry you a long way.</p>
+
+      <table>
+        <tr><th>Item</th><th>Cost</th><th>Notes</th></tr>
+        <tr><td>Apple Developer Program</td><td><strong>$99 / year</strong></td><td>Mandatory to publish on the App Store</td></tr>
+        <tr><td>Google Play Developer</td><td><strong>$25 one-time</strong></td><td>Mandatory to publish on Google Play</td></tr>
+        <tr><td>Wix plan (existing)</td><td>Already paying</td><td>Confirm it supports Headless/Bookings APIs; may need a specific tier</td></tr>
+        <tr><td>Video hosting (if self-hosted)</td><td>$0–$50+/mo</td><td>$0 if staying on YouTube; Mux/Wix video costs scale with viewing</td></tr>
+        <tr><td>Push notifications (FCM/Expo)</td><td>$0</td><td>Free tiers cover small-to-mid audiences</td></tr>
+        <tr><td>Analytics &amp; crash reporting</td><td>$0</td><td>Firebase / Sentry free tiers</td></tr>
+        <tr><td>Expo / build services (optional)</td><td>$0–$99/mo</td><td>Free tier works; paid speeds up builds</td></tr>
+        <tr><td>Store commissions</td><td>~15–30% on IAP subscriptions only</td><td>Bookings &amp; donations stay at ~3% via web payment</td></tr>
+      </table>
+
+      <div class="stat-row">
+        <div class="stat"><div class="v">$124</div><div class="k">Year-1 mandatory platform fees</div></div>
+        <div class="stat"><div class="v">$0</div><div class="k">To start building today</div></div>
+        <div class="stat"><div class="v">~3%</div><div class="k">Fee on bookings/donations</div></div>
+        <div class="stat"><div class="v">15–30%</div><div class="k">Fee on IAP subscriptions</div></div>
+      </div>
+      <p class="src" style="margin-top:14px">If you ever bring in outside help, custom cross-platform apps of this scope typically run $5k–$25k+ at agency rates — useful as a reference point for the value we're creating together.</p>
+    </section>
+
+    <!-- ============ RISKS ============ -->
+    <section id="risks">
+      <div class="eyebrow"><span class="num">9</span> Eyes Open</div>
+      <h2>Risks &amp; how we handle them</h2>
+      <div class="grid g2">
+        <div class="card"><h4 style="color:var(--rust)">⚠ Wix Headless API gaps</h4><p style="font-size:13.5px;color:var(--ink-soft)">Not every Wix feature is exposed, and APIs are still expanding. <strong>Mitigation:</strong> the Phase-0 spike proves each needed API before we commit; if a gap exists, we adapt the feature or use a small workaround.</p></div>
+        <div class="card"><h4 style="color:var(--rust)">⚠ App-store rejection</h4><p style="font-size:13.5px;color:var(--ink-soft)">Payments, privacy, or "minimum functionality" issues cause rejections. <strong>Mitigation:</strong> follow the §6 payment plan, write a clear privacy policy, and submit a genuinely useful app — not a thin website wrapper.</p></div>
+        <div class="card"><h4 style="color:var(--rust)">⚠ Store fees on subscriptions</h4><p style="font-size:13.5px;color:var(--ink-soft)">15–30% on membership could pinch margins. <strong>Mitigation:</strong> keep the higher-value bookings/donations on low-fee web payment; revisit 2026 external-payment options for subscriptions later.</p></div>
+        <div class="card"><h4 style="color:var(--rust)">⚠ Video rights &amp; hosting</h4><p style="font-size:13.5px;color:var(--ink-soft)">YouTube embedding has branding/availability constraints; self-hosting costs money. <strong>Mitigation:</strong> decide hosting in Phase 0 based on whether content should be member-gated.</p></div>
+        <div class="card"><h4 style="color:var(--rust)">⚠ Scope creep</h4><p style="font-size:13.5px;color:var(--ink-soft)">Four pillars at once is a lot. <strong>Mitigation:</strong> the phased tracker lets us ship a real app at the end of any phase.</p></div>
+        <div class="card"><h4 style="color:var(--rust)">⚠ Solo-build maintenance</h4><p style="font-size:13.5px;color:var(--ink-soft)">Apps need updates as iOS/Android evolve. <strong>Mitigation:</strong> Expo/React Native keeps upgrades manageable; budget a little ongoing time each quarter.</p></div>
+      </div>
+    </section>
+
+    <!-- ============ TRACKER ============ -->
+    <section id="tracker">
+      <div class="eyebrow"><span class="num">10</span> The Living Document</div>
+      <h2>Live project task tracker</h2>
+      <p class="lead">This is the heart of the page — check things off as we go and your progress is saved in this browser automatically. Every task is grouped by phase; the bars update live.</p>
+
+      <div class="stat-row">
+        <div class="stat"><div class="v" id="stat-done">0</div><div class="k">Tasks done</div></div>
+        <div class="stat"><div class="v" id="stat-total">0</div><div class="k">Total tasks</div></div>
+        <div class="stat"><div class="v" id="stat-phase">—</div><div class="k">Current phase</div></div>
+        <div class="stat"><div class="v" id="stat-pct">0%</div><div class="k">Overall</div></div>
+      </div>
+
+      <div class="tracker-head" style="margin-top:22px">
+        <div style="font-size:13px;color:var(--ink-soft)">Progress is stored locally in your browser. Use the same browser to keep your history.</div>
+        <div class="tracker-tools">
+          <button class="btn" onclick="expandAll(true)">Expand all</button>
+          <button class="btn" onclick="expandAll(false)">Collapse all</button>
+          <button class="btn" onclick="resetTracker()">Reset</button>
+        </div>
+      </div>
+
+      <div id="tracker-root"></div>
+    </section>
+
+    <footer>
+      <p style="margin-bottom:10px">ॐ &nbsp; Prepared as a living blueprint for the Art of Shakti mobile app — June 17, 2026.</p>
+      <p class="src">Research sources:
+        <a href="https://dev.wix.com/docs/go-headless" target="_blank">Wix Go Headless docs</a> ·
+        <a href="https://dev.wix.com/docs/api-reference/business-solutions/bookings/introduction" target="_blank">Wix Bookings API</a> ·
+        <a href="https://www.wix-headless.dev/" target="_blank">Wix Headless</a> ·
+        <a href="https://developer.apple.com/app-store/review/guidelines/" target="_blank">Apple App Review Guidelines</a> ·
+        <a href="https://adapty.io/blog/new-us-ruling-on-external-ios-payments/" target="_blank">2026 external iOS payments ruling</a>
+      </p>
+    </footer>
+  </main>
+</div>
+
+<script>
+/* ===================== TASK DATA ===================== */
+const PHASES = [
+  { id:"p0", name:"Phase 0 — Foundations & Wix spike", tasks:[
+    ["Confirm current Wix plan supports Headless + Bookings/Pricing Plans APIs","Check Wix dashboard; upgrade tier if required","ops"],
+    ["Register Apple Developer account ($99/yr)","Needed to build & publish on iOS","ops"],
+    ["Register Google Play Developer account ($25 one-time)","Needed to publish on Android","ops"],
+    ["Create a Wix Headless OAuth app + API keys","Set permissions for bookings, members, pricing plans","dev"],
+    ["Build throwaway spike: read class availability from Wix Bookings","Prove the booking API returns real slots","dev"],
+    ["Spike: log a Wix member in via OAuth","Prove auth works end-to-end","dev"],
+    ["Spike: read a Shakti Sadhana pricing plan / membership status","Confirm membership data is reachable","dev"],
+    ["Decide video hosting: YouTube vs Wix/Mux self-hosted","Affects gating, branding & cost","content"],
+    ["Choose framework: React Native (Expo) vs Flutter — final call","Both viable; lock one in to start","dev"],
+  ]},
+  { id:"p1", name:"Phase 1 — Design & project skeleton", tasks:[
+    ["Define brand design system (maroon/gold/cream, type, icons)","Reflect the Shakti aesthetic","design"],
+    ["Design core screens in Figma (home, library, player, booking, account)","Full clickable flow","design"],
+    ["Scaffold cross-platform project & run on iOS + Android simulators","Empty app that launches on both","dev"],
+    ["Integrate Wix SDK + OAuth into the real app","Reusable API layer","dev"],
+    ["Set up navigation & tab structure","Home · Library · Book · Community · Account","dev"],
+    ["Wire up Sentry crash reporting & basic analytics","Observability from day one","dev"],
+  ]},
+  { id:"p2", name:"Phase 2 — Practice Library + Auth", tasks:[
+    ["Build sign-up / log-in screens (Wix Members)","Same account as website","dev"],
+    ["Account screen: profile & membership status","Show plan state","dev"],
+    ["Fetch & list practice videos by category","Kriya, pranayama, meditation, mantra","dev"],
+    ["In-app video player with resume & controls","Core experience","dev"],
+    ["Search & filter (length, theme, chakra)","Findability","dev"],
+    ["Favorites / 'my practice' list","Personalization","dev"],
+    ["Member content gating (free vs member-only)","Tie to membership status","dev"],
+  ]},
+  { id:"p3", name:"Phase 3 — Booking & payments", tasks:[
+    ["List bookable services with prices","Sadhana, Mahavidya, Counseling","dev"],
+    ["Show real-time availability from Wix Bookings","Live calendar","dev"],
+    ["Booking flow + web checkout (Stripe/PayPal)","Pay outside IAP for live services","dev"],
+    ["Booking confirmation, receipt & 'add to calendar'","Close the loop","dev"],
+    ["'My sessions' — upcoming & past","Self-service","dev"],
+    ["Cancel / reschedule per policy","Reduce support load","dev"],
+    ["Donation / offering flow via web (never IAP)","Apple-compliant","dev"],
+  ]},
+  { id:"p4", name:"Phase 4 — Subscriptions, community & notifications", tasks:[
+    ["Implement membership IAP (Apple) + Play Billing","Recurring digital subscription","dev"],
+    ["Restore purchases flow","Required by Apple","dev"],
+    ["Push notifications setup (FCM/Expo)","Infrastructure","dev"],
+    ["Daily sadhana reminder (user-set time)","Habit support","dev"],
+    ["Class reminders & new-content alerts","Engagement","dev"],
+    ["Community hub: WhatsApp/IG/YouTube/Spotify links","Doorways out","dev"],
+    ["Teachings/articles feed from Wix Blog","Bring the writing in","dev"],
+  ]},
+  { id:"p5", name:"Phase 5 — Polish, test & launch", tasks:[
+    ["Accessibility pass (text size, contrast, labels)","Inclusive by default","design"],
+    ["Beta test via TestFlight (iOS) & Play internal track","Real-device feedback","ops"],
+    ["Write privacy policy & data-handling disclosures","Required for both stores","ops"],
+    ["Create store listings, screenshots & descriptions","First impression","content"],
+    ["App icon & splash screen finalized","Brand polish","design"],
+    ["Submit to App Store & Google Play","The big moment","ops"],
+    ["Address any review feedback & resubmit","Almost always needed once","dev"],
+  ]},
+  { id:"p6", name:"Phase 6 — Live & iterating", tasks:[
+    ["Monitor crashes & analytics post-launch","Stability","ops"],
+    ["Ship offline video downloads","Top stretch feature","dev"],
+    ["Build Mahavidya cohort/course module","Structured study","dev"],
+    ["In-app announcements from Yogini Sara","Direct connection","dev"],
+    ["Plan quarterly maintenance & OS updates","Keep it healthy","ops"],
+  ]},
+];
+
+const STORAGE_KEY = "aos_app_tracker_v1";
+let state = {};
+try { state = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; } catch(e){ state = {}; }
+
+function taskKey(pi, ti){ return PHASES[pi].id + "_" + ti; }
+
+function render(){
+  const root = document.getElementById("tracker-root");
+  root.innerHTML = "";
+  PHASES.forEach((ph, pi)=>{
+    const block = document.createElement("div");
+    block.className = "phase-block";
+    const collapsedSaved = state["_collapsed_"+ph.id];
+    if(collapsedSaved) block.classList.add("collapsed");
+
+    const head = document.createElement("div");
+    head.className = "pb-head";
+    head.innerHTML = `
+      <span class="arr">▼</span>
+      <h4>${ph.name}</h4>
+      <div class="minibar"><i></i></div>
+      <span class="mini"></span>`;
+    head.addEventListener("click",(e)=>{
+      block.classList.toggle("collapsed");
+      state["_collapsed_"+ph.id] = block.classList.contains("collapsed");
+      save();
+    });
+    block.appendChild(head);
+
+    const list = document.createElement("div");
+    list.className = "tasklist";
+    ph.tasks.forEach((t, ti)=>{
+      const k = taskKey(pi, ti);
+      const done = !!state[k];
+      const row = document.createElement("label");
+      row.className = "task" + (done ? " done":"");
+      row.innerHTML = `
+        <input type="checkbox" ${done?"checked":""}>
+        <span class="tx"><span class="tt">${t[0]}</span><span class="td">${t[1]}</span></span>
+        <span class="tag ${t[2]}">${t[2]}</span>`;
+      const cb = row.querySelector("input");
+      cb.addEventListener("change",()=>{
+        state[k] = cb.checked;
+        row.classList.toggle("done", cb.checked);
+        save(); updateStats();
+      });
+      list.appendChild(row);
+    });
+    block.appendChild(list);
+    root.appendChild(block);
+  });
+  updateStats();
+}
+
+function counts(){
+  let total=0, done=0;
+  PHASES.forEach((ph,pi)=>ph.tasks.forEach((t,ti)=>{ total++; if(state[taskKey(pi,ti)]) done++; }));
+  return {total, done};
+}
+
+function updateStats(){
+  const {total, done} = counts();
+  const pct = total? Math.round(done/total*100):0;
+  document.getElementById("stat-done").textContent = done;
+  document.getElementById("stat-total").textContent = total;
+  document.getElementById("stat-pct").textContent = pct + "%";
+  document.getElementById("navbar-pct").textContent = pct + "%";
+  document.getElementById("navbar-fill").style.width = pct + "%";
+
+  // current phase = first phase not fully complete
+  let cur = "Done 🎉";
+  for(let pi=0; pi<PHASES.length; pi++){
+    const all = PHASES[pi].tasks.every((t,ti)=>state[taskKey(pi,ti)]);
+    if(!all){ cur = PHASES[pi].id.toUpperCase(); break; }
+  }
+  document.getElementById("stat-phase").textContent = cur;
+
+  // per-phase mini bars
+  document.querySelectorAll(".phase-block").forEach((block, pi)=>{
+    const ph = PHASES[pi];
+    let d=0; ph.tasks.forEach((t,ti)=>{ if(state[taskKey(pi,ti)]) d++; });
+    const p = Math.round(d/ph.tasks.length*100);
+    block.querySelector(".minibar > i").style.width = p + "%";
+    block.querySelector(".mini").textContent = d + "/" + ph.tasks.length;
+  });
+}
+
+function save(){ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+function expandAll(open){
+  document.querySelectorAll(".phase-block").forEach((b,pi)=>{
+    b.classList.toggle("collapsed", !open);
+    state["_collapsed_"+PHASES[pi].id] = !open;
+  });
+  save();
+}
+function resetTracker(){
+  if(confirm("Reset all task progress? This can't be undone.")){
+    state = {}; save(); render();
+  }
+}
+
+/* nav active-state on scroll */
+const sections = [...document.querySelectorAll("section, header.hero")];
+const links = [...document.querySelectorAll(".navlink")];
+function onScroll(){
+  let idx = 0;
+  sections.forEach((s,i)=>{ if(window.scrollY + 120 >= s.offsetTop) idx = i; });
+  const id = sections[idx].id;
+  links.forEach(l=>l.classList.toggle("active", l.getAttribute("href") === "#"+id));
+}
+window.addEventListener("scroll", onScroll);
+links.forEach(l=>l.addEventListener("click",()=>{
+  if(window.innerWidth<=900) document.querySelector("nav.side").classList.remove("open");
+}));
+
+render();
+onScroll();
+</script>
+</body>
+</html>
